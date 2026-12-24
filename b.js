@@ -1,0 +1,13 @@
+window.w=t=>new Promise(r=>setTimeout(r,t));window.until=async(f,ms,ad)=>{const s=Date.now();for(;;){const v=f();if(v)return v;if(Date.now()-s>ms)throw Error('zaman: '+ad);await w(250)}};
+window.vis=()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent);window.bt=re=>vis().filter(b=>re.test(b.innerText)).pop();
+window.gf=async n=>{const r=await fetch(B+n);if(!r.ok)throw Error('dosya '+n);return new File([await r.blob()],n,{type:'image/jpeg'})};
+window.inp=()=>[...document.querySelectorAll('input[type=file]')].pop();
+window.koy=async f=>{const i=await until(inp,6000,'girdi');const d=new DataTransfer();d.items.add(f);i.files=d.files;i.dispatchEvent(new Event('change',{bubbles:true}))};
+window.li=t=>[...document.querySelectorAll('li,button,div,span')].filter(e=>e.offsetParent&&e.children.length<2&&(e.textContent||'').trim()==t).pop();
+window.ad=()=>(document.body.innerText.match(/[^\n]*_\d\.jpg/g)||[]).join(',');
+window.sec=async t=>{const f=[...document.querySelectorAll('input')].filter(i=>i.offsetParent&&/Filtrele/.test(i.placeholder)).pop();if(f){Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(f,t);f.dispatchEvent(new Event('input',{bubbles:true}));await w(1300)}const e=[...document.querySelectorAll('div,li,span,label')].filter(x=>x.offsetParent&&x.children.length==0&&x.textContent.trim()==t);if(!e.length)return 'YOK '+t+': '+[...document.querySelectorAll('li,[role=option]')].filter(x=>x.offsetParent).map(x=>x.innerText.trim()).slice(0,12);e.pop().click();await w(600);return 'ok '+t};
+window.satir=r=>[...document.querySelectorAll('tbody tr')].filter(x=>x.offsetParent&&x.innerText.split(/\s+/).includes(r))[0];
+window.resim=async M=>{window.D='';try{for(const [r,k] of M){const tr=satir(r);if(!tr)throw Error('satir '+r);const p=[...tr.querySelectorAll('td')].slice(0,2).flatMap(t=>[...t.querySelectorAll('button,svg,[class*=add],[class*=upload]')]).filter(e=>!e.closest('label')).pop();(p.closest('button')||p).dispatchEvent(new MouseEvent('click',{bubbles:true}));
+await until(()=>li('Bilgisayardan Yükle'),6000,'pencere '+r);await w(700);li('Bilgisayardan Yükle').click();await w(1200);
+for(let i=1;i<6;i++){if(i>1){await until(()=>bt(/Yeni görsel yükle/),8000,'dugme');bt(/Yeni görsel yükle/).click()}await until(inp,5000,'girdi');await koy(await gf(`Battaniye${k}_${i}.jpg`));await until(()=>ad().includes('_'+i+'.jpg'),15000,'g'+i);await w(500)}
+await until(()=>/5\/5 görsel başar/.test(document.body.innerText),8000,'5/5');bt(/Seçilenleri yükle/).click();await until(()=>!bt(/Seçilenleri yükle/),8000,'kapan');await w(3000);D+=' '+r+':'+(satir(r).innerText.match(/\+ ?\d/)||['?'])[0]}D+=' BITTI'}catch(e){D+=' HATA '+e.message+' '+ad()}};
