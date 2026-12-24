@@ -1,5 +1,5 @@
 (()=>{const B='https://raw.githubusercontent.com/limonmagaza/Limon-ai/hepsiburada-gorseller/';
-const T={HBV00000AV3L6:['Carmen','Carmen V2',7,'Bordo Siyah Beyaz',/Carmen/i],LUKKASKU:['Lukka','Lukka V1',7,'Pudra Pembe',/Lukka/i],ARUNASKU:['ArunaV2','Aruna V2',8,'Siyah Kırmızı Çiçekli',/Aruna V2/i]};
+const T={HBV00000AV3L6:['Carmen','Carmen V2',7,'Bordo Siyah Beyaz',/Carmen/i],HBV00000PJJEL:['Lukka','Lukka V1',7,'Pudra Pembe',/Lukka/i],HBV00000AJUJ5:['ArunaV2','Aruna V2',8,'Siyah Kırmızı Çiçekli',/Aruna V2/i],HBV00000AJUJ6:['ArunaV1','Aruna V1',8,'Lacivert Güllü',/Aruna V1/i]};
 const w=t=>new Promise(r=>setTimeout(r,t));
 const S=window.S={log:[],durum:'basladi'};
 const until=async(f,ms,ad)=>{const s=Date.now();for(;;){const v=f();if(v)return v;if(Date.now()-s>ms)throw Error('zaman: '+ad);await w(300)}};
